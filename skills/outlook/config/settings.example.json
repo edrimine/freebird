@@ -1,0 +1,22 @@
+{
+  "data_dir": "C:/ApprovedLocalData/OutlookAssistant",
+  "expected_account": "",
+  "token_provider": "",
+  "http_adapter": "",
+  "graph_base": "https://graph.microsoft.com/v1.0",
+  "folders": ["inbox"],
+  "initial_lookback_days": 30,
+  "batch_size": 20,
+  "timezone": "America/New_York",
+  "retain_raw_bodies_after_processing": false,
+  "inbox": {
+    "mode": "dry_run",
+    "archive_routine_notices": true,
+    "archive_redundant_reminders": true,
+    "preserve_unread_status": true
+  },
+  "profile": {
+    "user": {"role": "", "responsibilities": [], "aliases": []},
+    "team": {"name": "", "responsibilities": [], "applications": [], "technologies": [], "environments": []}
+  }
+}

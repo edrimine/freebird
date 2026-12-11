@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "sender": {
+      "type": "string",
+      "format": "email"
+    },
+    "subject_contains": {
+      "type": "string",
+      "maxLength": 4000
+    },
+    "disposition": {
+      "enum": [
+        "retain",
+        "archive_candidate"
+      ]
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "user_approved": {
+      "enum": [
+        true
+      ]
+    }
+  },
+  "required": [
+    "id",
+    "sender",
+    "subject_contains",
+    "disposition",
+    "reason",
+    "user_approved"
+  ],
+  "additionalProperties": false
+}

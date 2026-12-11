@@ -1,0 +1,23 @@
+[
+  {
+    "id": "m1",
+    "subject": "Annual training",
+    "body": {
+      "contentType": "text",
+      "content": "Complete security training by January 31. Training complete."
+    },
+    "receivedDateTime": "2026-12-01T14:00:00Z",
+    "lastModifiedDateTime": "2026-12-01T14:00:00Z",
+    "conversationId": "thread1",
+    "parentFolderId": "inbox",
+    "from": {
+      "emailAddress": {
+        "address": "notices@example.org"
+      }
+    },
+    "toRecipients": [],
+    "isRead": false,
+    "hasAttachments": false,
+    "webLink": "https://outlook.office.com/mail/id/m1"
+  }
+]

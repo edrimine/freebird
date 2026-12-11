@@ -1,0 +1,955 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "batch_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "messages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "message_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "message_version": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "classification": {
+            "type": "object",
+            "properties": {
+              "domains": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4000
+                },
+                "maxItems": 30
+              },
+              "intents": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4000
+                },
+                "maxItems": 30
+              },
+              "significance": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4000
+                },
+                "maxItems": 30
+              },
+              "importance": {
+                "enum": [
+                  "low",
+                  "normal",
+                  "high",
+                  "critical"
+                ]
+              },
+              "relevance": {
+                "enum": [
+                  "personal",
+                  "team",
+                  "other",
+                  "unknown"
+                ]
+              },
+              "relationship": {
+                "enum": [
+                  "direct",
+                  "team",
+                  "role",
+                  "broadcast",
+                  "automated",
+                  "unknown"
+                ]
+              },
+              "routine": {
+                "type": "boolean"
+              },
+              "redundant": {
+                "type": "boolean"
+              },
+              "requires_response": {
+                "type": "boolean"
+              },
+              "sensitive": {
+                "type": "boolean"
+              },
+              "attachment_needed": {
+                "type": "boolean"
+              },
+              "review_required": {
+                "type": "boolean"
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              }
+            },
+            "required": [
+              "domains",
+              "intents",
+              "significance",
+              "importance",
+              "relevance",
+              "relationship",
+              "routine",
+              "redundant",
+              "requires_response",
+              "sensitive",
+              "attachment_needed",
+              "review_required",
+              "reason"
+            ],
+            "additionalProperties": false
+          },
+          "operations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "op": {
+                  "enum": [
+                    "create",
+                    "update"
+                  ]
+                },
+                "item_id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "expected_revision": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "item": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "enum": [
+                        "action",
+                        "event",
+                        "followup",
+                        "information",
+                        "review"
+                      ]
+                    },
+                    "title": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 4000
+                    },
+                    "description": {
+                      "type": "string",
+                      "maxLength": 4000
+                    },
+                    "domains": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 4000
+                      },
+                      "maxItems": 30
+                    },
+                    "status": {
+                      "enum": [
+                        "open",
+                        "needs_review",
+                        "needs_investigation",
+                        "planned",
+                        "in_progress",
+                        "waiting",
+                        "blocked",
+                        "completed",
+                        "dismissed",
+                        "not_applicable",
+                        "cancelled",
+                        "announced",
+                        "scheduled",
+                        "postponed",
+                        "confirmed_completed",
+                        "unknown",
+                        "active",
+                        "expired",
+                        "resolved"
+                      ]
+                    },
+                    "owner": {
+                      "enum": [
+                        "me",
+                        "team",
+                        "application_team",
+                        "colleague",
+                        "other_group",
+                        "shared",
+                        "unknown"
+                      ]
+                    },
+                    "owner_name": {
+                      "type": "string",
+                      "maxLength": 4000
+                    },
+                    "assignment": {
+                      "enum": [
+                        "explicit",
+                        "role_based",
+                        "inferred",
+                        "suggested",
+                        "uncertain"
+                      ]
+                    },
+                    "relevance": {
+                      "enum": [
+                        "confirmed",
+                        "conditional",
+                        "unknown",
+                        "not_applicable"
+                      ]
+                    },
+                    "importance": {
+                      "enum": [
+                        "low",
+                        "normal",
+                        "high",
+                        "critical"
+                      ]
+                    },
+                    "priority_reason": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 4000
+                    },
+                    "review_required": {
+                      "type": "boolean"
+                    },
+                    "next_step": {
+                      "type": "string",
+                      "maxLength": 4000
+                    },
+                    "dates": {
+                      "type": "object",
+                      "properties": {
+                        "deadline": {
+                          "type": "object",
+                          "properties": {
+                            "value": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "maxLength": 100
+                            },
+                            "precision": {
+                              "enum": [
+                                "date",
+                                "datetime",
+                                "uncertain"
+                              ]
+                            },
+                            "original_text": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 4000
+                            },
+                            "basis": {
+                              "enum": [
+                                "explicit",
+                                "inferred",
+                                "recommended"
+                              ]
+                            },
+                            "timezone": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "maxLength": 100
+                            }
+                          },
+                          "required": [
+                            "value",
+                            "precision",
+                            "original_text",
+                            "basis",
+                            "timezone"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "start": {
+                          "type": "object",
+                          "properties": {
+                            "value": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "maxLength": 100
+                            },
+                            "precision": {
+                              "enum": [
+                                "date",
+                                "datetime",
+                                "uncertain"
+                              ]
+                            },
+                            "original_text": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 4000
+                            },
+                            "basis": {
+                              "enum": [
+                                "explicit",
+                                "inferred",
+                                "recommended"
+                              ]
+                            },
+                            "timezone": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "maxLength": 100
+                            }
+                          },
+                          "required": [
+                            "value",
+                            "precision",
+                            "original_text",
+                            "basis",
+                            "timezone"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "end": {
+                          "type": "object",
+                          "properties": {
+                            "value": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "maxLength": 100
+                            },
+                            "precision": {
+                              "enum": [
+                                "date",
+                                "datetime",
+                                "uncertain"
+                              ]
+                            },
+                            "original_text": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 4000
+                            },
+                            "basis": {
+                              "enum": [
+                                "explicit",
+                                "inferred",
+                                "recommended"
+                              ]
+                            },
+                            "timezone": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "maxLength": 100
+                            }
+                          },
+                          "required": [
+                            "value",
+                            "precision",
+                            "original_text",
+                            "basis",
+                            "timezone"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "effective": {
+                          "type": "object",
+                          "properties": {
+                            "value": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "maxLength": 100
+                            },
+                            "precision": {
+                              "enum": [
+                                "date",
+                                "datetime",
+                                "uncertain"
+                              ]
+                            },
+                            "original_text": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 4000
+                            },
+                            "basis": {
+                              "enum": [
+                                "explicit",
+                                "inferred",
+                                "recommended"
+                              ]
+                            },
+                            "timezone": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "maxLength": 100
+                            }
+                          },
+                          "required": [
+                            "value",
+                            "precision",
+                            "original_text",
+                            "basis",
+                            "timezone"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "opens": {
+                          "type": "object",
+                          "properties": {
+                            "value": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "maxLength": 100
+                            },
+                            "precision": {
+                              "enum": [
+                                "date",
+                                "datetime",
+                                "uncertain"
+                              ]
+                            },
+                            "original_text": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 4000
+                            },
+                            "basis": {
+                              "enum": [
+                                "explicit",
+                                "inferred",
+                                "recommended"
+                              ]
+                            },
+                            "timezone": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "maxLength": 100
+                            }
+                          },
+                          "required": [
+                            "value",
+                            "precision",
+                            "original_text",
+                            "basis",
+                            "timezone"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "closes": {
+                          "type": "object",
+                          "properties": {
+                            "value": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "maxLength": 100
+                            },
+                            "precision": {
+                              "enum": [
+                                "date",
+                                "datetime",
+                                "uncertain"
+                              ]
+                            },
+                            "original_text": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 4000
+                            },
+                            "basis": {
+                              "enum": [
+                                "explicit",
+                                "inferred",
+                                "recommended"
+                              ]
+                            },
+                            "timezone": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "maxLength": 100
+                            }
+                          },
+                          "required": [
+                            "value",
+                            "precision",
+                            "original_text",
+                            "basis",
+                            "timezone"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "recommended_start": {
+                          "type": "object",
+                          "properties": {
+                            "value": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "maxLength": 100
+                            },
+                            "precision": {
+                              "enum": [
+                                "date",
+                                "datetime",
+                                "uncertain"
+                              ]
+                            },
+                            "original_text": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 4000
+                            },
+                            "basis": {
+                              "enum": [
+                                "explicit",
+                                "inferred",
+                                "recommended"
+                              ]
+                            },
+                            "timezone": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "maxLength": 100
+                            }
+                          },
+                          "required": [
+                            "value",
+                            "precision",
+                            "original_text",
+                            "basis",
+                            "timezone"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "requested": {
+                          "type": "object",
+                          "properties": {
+                            "value": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "maxLength": 100
+                            },
+                            "precision": {
+                              "enum": [
+                                "date",
+                                "datetime",
+                                "uncertain"
+                              ]
+                            },
+                            "original_text": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 4000
+                            },
+                            "basis": {
+                              "enum": [
+                                "explicit",
+                                "inferred",
+                                "recommended"
+                              ]
+                            },
+                            "timezone": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "maxLength": 100
+                            }
+                          },
+                          "required": [
+                            "value",
+                            "precision",
+                            "original_text",
+                            "basis",
+                            "timezone"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "expected_response": {
+                          "type": "object",
+                          "properties": {
+                            "value": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "maxLength": 100
+                            },
+                            "precision": {
+                              "enum": [
+                                "date",
+                                "datetime",
+                                "uncertain"
+                              ]
+                            },
+                            "original_text": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 4000
+                            },
+                            "basis": {
+                              "enum": [
+                                "explicit",
+                                "inferred",
+                                "recommended"
+                              ]
+                            },
+                            "timezone": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "maxLength": 100
+                            }
+                          },
+                          "required": [
+                            "value",
+                            "precision",
+                            "original_text",
+                            "basis",
+                            "timezone"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "followup": {
+                          "type": "object",
+                          "properties": {
+                            "value": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "maxLength": 100
+                            },
+                            "precision": {
+                              "enum": [
+                                "date",
+                                "datetime",
+                                "uncertain"
+                              ]
+                            },
+                            "original_text": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 4000
+                            },
+                            "basis": {
+                              "enum": [
+                                "explicit",
+                                "inferred",
+                                "recommended"
+                              ]
+                            },
+                            "timezone": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "maxLength": 100
+                            }
+                          },
+                          "required": [
+                            "value",
+                            "precision",
+                            "original_text",
+                            "basis",
+                            "timezone"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "last_communication": {
+                          "type": "object",
+                          "properties": {
+                            "value": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "maxLength": 100
+                            },
+                            "precision": {
+                              "enum": [
+                                "date",
+                                "datetime",
+                                "uncertain"
+                              ]
+                            },
+                            "original_text": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 4000
+                            },
+                            "basis": {
+                              "enum": [
+                                "explicit",
+                                "inferred",
+                                "recommended"
+                              ]
+                            },
+                            "timezone": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "maxLength": 100
+                            }
+                          },
+                          "required": [
+                            "value",
+                            "precision",
+                            "original_text",
+                            "basis",
+                            "timezone"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "expires": {
+                          "type": "object",
+                          "properties": {
+                            "value": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "maxLength": 100
+                            },
+                            "precision": {
+                              "enum": [
+                                "date",
+                                "datetime",
+                                "uncertain"
+                              ]
+                            },
+                            "original_text": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 4000
+                            },
+                            "basis": {
+                              "enum": [
+                                "explicit",
+                                "inferred",
+                                "recommended"
+                              ]
+                            },
+                            "timezone": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "maxLength": 100
+                            }
+                          },
+                          "required": [
+                            "value",
+                            "precision",
+                            "original_text",
+                            "basis",
+                            "timezone"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [],
+                      "additionalProperties": false
+                    },
+                    "completion_evidence": {
+                      "type": "string",
+                      "maxLength": 4000
+                    },
+                    "entities": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 4000
+                      },
+                      "maxItems": 50
+                    },
+                    "identity": {
+                      "type": "object",
+                      "properties": {
+                        "namespace": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 4000
+                        },
+                        "key": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 4000
+                        },
+                        "occurrence": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 4000
+                        }
+                      },
+                      "required": [
+                        "namespace",
+                        "key",
+                        "occurrence"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "subtype": {
+                      "enum": [
+                        "general",
+                        "response",
+                        "approval",
+                        "decision",
+                        "commitment",
+                        "maintenance",
+                        "policy",
+                        "enrollment"
+                      ]
+                    },
+                    "confidence": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "description",
+                    "domains",
+                    "status",
+                    "owner",
+                    "owner_name",
+                    "assignment",
+                    "relevance",
+                    "importance",
+                    "priority_reason",
+                    "review_required",
+                    "next_step",
+                    "dates",
+                    "completion_evidence",
+                    "entities",
+                    "subtype",
+                    "confidence"
+                  ],
+                  "additionalProperties": false
+                },
+                "evidence": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4000
+                },
+                "reason": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4000
+                }
+              },
+              "required": [
+                "op",
+                "item_id",
+                "expected_revision",
+                "item",
+                "evidence",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 50
+          }
+        },
+        "required": [
+          "message_id",
+          "message_version",
+          "classification",
+          "operations"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 100,
+      "minItems": 1
+    },
+    "relationships": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "source_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "target_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "kind": {
+            "enum": [
+              "required_by",
+              "blocked_by",
+              "related_to",
+              "explains"
+            ]
+          }
+        },
+        "required": [
+          "source_id",
+          "target_id",
+          "kind"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 200
+    }
+  },
+  "required": [
+    "batch_id",
+    "messages",
+    "relationships"
+  ],
+  "additionalProperties": false
+}

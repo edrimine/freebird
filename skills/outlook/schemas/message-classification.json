@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "domains": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      },
+      "maxItems": 30
+    },
+    "intents": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      },
+      "maxItems": 30
+    },
+    "significance": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      },
+      "maxItems": 30
+    },
+    "importance": {
+      "enum": [
+        "low",
+        "normal",
+        "high",
+        "critical"
+      ]
+    },
+    "relevance": {
+      "enum": [
+        "personal",
+        "team",
+        "other",
+        "unknown"
+      ]
+    },
+    "relationship": {
+      "enum": [
+        "direct",
+        "team",
+        "role",
+        "broadcast",
+        "automated",
+        "unknown"
+      ]
+    },
+    "routine": {
+      "type": "boolean"
+    },
+    "redundant": {
+      "type": "boolean"
+    },
+    "requires_response": {
+      "type": "boolean"
+    },
+    "sensitive": {
+      "type": "boolean"
+    },
+    "attachment_needed": {
+      "type": "boolean"
+    },
+    "review_required": {
+      "type": "boolean"
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    }
+  },
+  "required": [
+    "domains",
+    "intents",
+    "significance",
+    "importance",
+    "relevance",
+    "relationship",
+    "routine",
+    "redundant",
+    "requires_response",
+    "sensitive",
+    "attachment_needed",
+    "review_required",
+    "reason"
+  ],
+  "additionalProperties": false
+}

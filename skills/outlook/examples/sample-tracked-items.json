@@ -1,0 +1,37 @@
+[
+  {
+    "type": "action",
+    "title": "Complete annual security training",
+    "description": "Required annual training.",
+    "domains": [
+      "compliance"
+    ],
+    "status": "open",
+    "owner": "me",
+    "owner_name": "",
+    "assignment": "explicit",
+    "relevance": "confirmed",
+    "importance": "normal",
+    "priority_reason": "Mandatory requirement.",
+    "review_required": false,
+    "next_step": "Complete the course.",
+    "dates": {
+      "deadline": {
+        "value": "2027-01-31",
+        "precision": "date",
+        "original_text": "January 31",
+        "basis": "explicit",
+        "timezone": null
+      }
+    },
+    "completion_evidence": "",
+    "entities": [],
+    "subtype": "general",
+    "confidence": 0.95,
+    "identity": {
+      "namespace": "example.org/security",
+      "key": "annual-training",
+      "occurrence": "2027"
+    }
+  }
+]

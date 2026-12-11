@@ -1,0 +1,76 @@
+{
+  "batch_id": "20000000-0000-4000-8000-000000000001",
+  "messages": [
+    {
+      "message_id": "m1",
+      "message_version": "0b3609a00412890772d88f4f9b6ca27513a3922ab9ad7c535cdce84c46c19f5c",
+      "classification": {
+        "domains": [
+          "compliance",
+          "training"
+        ],
+        "intents": [
+          "request_for_action"
+        ],
+        "significance": [
+          "personal_action"
+        ],
+        "importance": "normal",
+        "relevance": "personal",
+        "relationship": "broadcast",
+        "routine": false,
+        "redundant": false,
+        "requires_response": false,
+        "sensitive": false,
+        "attachment_needed": false,
+        "review_required": false,
+        "reason": "Mandatory employee training."
+      },
+      "operations": [
+        {
+          "op": "create",
+          "item_id": "10000000-0000-4000-8000-000000000001",
+          "expected_revision": 0,
+          "item": {
+            "type": "action",
+            "title": "Complete annual security training",
+            "description": "Required annual training.",
+            "domains": [
+              "compliance"
+            ],
+            "status": "open",
+            "owner": "me",
+            "owner_name": "",
+            "assignment": "explicit",
+            "relevance": "confirmed",
+            "importance": "normal",
+            "priority_reason": "Mandatory requirement.",
+            "review_required": false,
+            "next_step": "Complete the course.",
+            "dates": {
+              "deadline": {
+                "value": "2027-01-31",
+                "precision": "date",
+                "original_text": "January 31",
+                "basis": "explicit",
+                "timezone": null
+              }
+            },
+            "completion_evidence": "",
+            "entities": [],
+            "subtype": "general",
+            "confidence": 0.95,
+            "identity": {
+              "namespace": "example.org/security",
+              "key": "annual-training",
+              "occurrence": "2027"
+            }
+          },
+          "evidence": "January 31",
+          "reason": "Source establishes the obligation."
+        }
+      ]
+    }
+  ],
+  "relationships": []
+}

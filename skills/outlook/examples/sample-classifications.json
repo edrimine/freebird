@@ -1,0 +1,24 @@
+[
+  {
+    "domains": [
+      "compliance",
+      "training"
+    ],
+    "intents": [
+      "request_for_action"
+    ],
+    "significance": [
+      "personal_action"
+    ],
+    "importance": "normal",
+    "relevance": "personal",
+    "relationship": "broadcast",
+    "routine": false,
+    "redundant": false,
+    "requires_response": false,
+    "sensitive": false,
+    "attachment_needed": false,
+    "review_required": false,
+    "reason": "Mandatory employee training."
+  }
+]
